@@ -1,0 +1,18 @@
+namespace: argo
+
+rbac:
+  create: true
+  serviceAccountName: idp-workflows
+
+config:
+  annotations: {}
+  labels: {}
+
+workflowDefaults:
+  podGC:
+    strategy: OnWorkflowSuccess
+  serviceAccountName: idp-workflows
+
+params:
+  containerRegistry: "ghcr.io/your-org"
+  defaultImage: "alpine:3.20"

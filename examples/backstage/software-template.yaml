@@ -1,0 +1,38 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: argo-workflow-service
+  title: Argo Workflow Service
+  description: Scaffold a service repo with Argo Workflow CI
+spec:
+  owner: platform-team
+  type: service
+  parameters:
+    - title: Service Metadata
+      required: [name, owner]
+      properties:
+        name:
+          type: string
+          description: Name of the new service
+        owner:
+          type: string
+          description: Owning team or group
+  steps:
+    - id: fetch
+      name: Fetch Template
+      action: fetch:template
+      input:
+        url: ./skeleton
+        values:
+          name: ${{ parameters.name }}
+          owner: ${{ parameters.owner }}
+    - id: publish
+      name: Publish to GitHub
+      action: publish:github
+      input:
+        repoUrl: github.com?owner=your-org&repo=${{ parameters.name }}
+        defaultBranch: main
+  output:
+    links:
+      - title: Repository
+        url: ${{ steps.publish.output.remoteUrl }}

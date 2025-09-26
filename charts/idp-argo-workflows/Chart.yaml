@@ -1,0 +1,7 @@
+apiVersion: v2
+name: idp-argo-workflows
+version: 0.1.0
+kubeVersion: ">=1.24.0-0"
+description: Reusable WorkflowTemplates and base config for Argo Workflows in an IDP.
+type: application
+appVersion: "0.1.0"

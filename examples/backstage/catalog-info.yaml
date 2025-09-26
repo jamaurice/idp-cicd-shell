@@ -1,0 +1,11 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: idp-argo-workflows
+  description: Reusable Argo WorkflowTemplates for an IDP
+  annotations:
+    github.com/project-slug: your-org/idp-argo-workflows
+spec:
+  type: library
+  lifecycle: production
+  owner: platform-team

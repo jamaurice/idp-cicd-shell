@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: idp-workflows-config
+  namespace: {{ .Values.namespace }}
+data:
+  containerRegistry: {{ .Values.params.containerRegistry | quote }}
+  defaultImage: {{ .Values.params.defaultImage | quote }}

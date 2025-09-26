@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: ci-template
+  namespace: {{ .Values.namespace }}
+spec:
+  serviceAccountName: {{ .Values.workflowDefaults.serviceAccountName }}
+  templates:
+    - name: build-and-test
+      inputs:
+        parameters:
+          - name: repo
+          - name: revision
+      container:
+        image: {{ .Values.params.defaultImage }}
+        workingDir: /workspace
+        command: ["sh", "-c"]
+        args:
+          - |
+            echo "Cloning ${{`{{inputs.parameters.repo}}`}}@${{`{{inputs.parameters.revision}}`}}" &&             apk add --no-cache git &&             git clone ${{`{{inputs.parameters.repo}}`}} src && cd src &&             git checkout ${{`{{inputs.parameters.revision}}`}} &&             echo "Run unit tests here" &&             echo "Build artifact or container image here"
